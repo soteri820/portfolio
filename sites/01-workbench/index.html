@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soterios Homenides — Engineer who deploys software in unusual places</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root {
+    --bg: #f5f6f7; --panel: #ffffff; --ink: #0f1720; --soft: #4b5563; --faint: #646d79;
+    --line: #e1e4e8; --accent: #e8590c; --accent-soft: #fff1e8; --sw: #0b6e4f;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--ink); }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: #d3d7dc; border-radius: 5px; border: 2px solid var(--panel); }
+
+  /* overview */
+  .page { min-height: 100vh; display: grid; grid-template-rows: auto auto 1fr auto; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding: 56px 40px 52px; color: #fff; background: var(--ink); }
+  /* top bar + name intro */
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 60px; display: flex; justify-content: flex-end; align-items: center; padding: 0 40px; transition: background-color .25s, box-shadow .25s; }
+  .topbar.solid { background: var(--ink); box-shadow: 0 2px 14px rgba(15,23,32,.25); }
+  .links { display: flex; gap: 6px; align-items: center; }
+  .links a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 6px; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; }
+  .links a:hover { background: rgba(255,255,255,.14); }
+  .links a.mail { border: 1.5px solid #fff; }
+  .links a.mail:hover { background: #fff; color: var(--ink); }
+  .links svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .brand { position: fixed; z-index: 41; top: 0; left: 0; margin: 0; color: #fff; font: 800 18px/1 "Schibsted Grotesk"; letter-spacing: -0.035em; text-decoration: none; transform-origin: 0 0; white-space: nowrap; }
+  .intro { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 40px 44px; color: #fff; background: linear-gradient(180deg, rgba(15,23,32,.55) 0%, rgba(15,23,32,.2) 40%, rgba(15,23,32,.85) 100%), url("../../assets/img/my-hudson-sunset.webp") center 50% / cover no-repeat, var(--ink); }
+  .intro p { margin: 0; font-size: clamp(17px, 1.6vw, 22px); font-weight: 500; color: #e7ebef; max-width: 60ch; }
+  .intro .cue { margin-top: 18px; font-size: 13px; color: #d5dbe1; display: inline-flex; gap: 8px; align-items: center; }
+  .intro .cue svg { width: 16px; height: 16px; }
+  h1 { font: 800 clamp(36px, 4.6vw, 74px)/0.98 "Schibsted Grotesk"; letter-spacing: -0.035em; margin: 0 0 18px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero p { margin: 0 0 20px; color: #c3cbd4; font-size: 17px; max-width: 54ch; }
+  .intro .clear { align-self: flex-start; margin: 20px 0 0; padding: 12px 20px 12px 14px; }
+  .intro .clear span { font-size: clamp(18px, 1.7vw, 24px); }
+  .intro .clear svg { width: 28px; height: 28px; }
+  .clear { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 10px 16px 10px 12px; border-radius: 8px; background: var(--accent); color: var(--ink); }
+  .clear span { font-weight: 800; font-size: 18px; line-height: 1.2; }
+  .clear small { display: block; font-weight: 500; font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .chips span { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid #36424f; color: #c3cbd4; }
+  .seek { font-size: 14px; color: #c3cbd4; max-width: 56ch; }
+  .seek b { color: #fff; }
+
+  .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1.7fr 1fr; gap: 10px; height: clamp(360px, 36vw, 480px); }
+  .tile { all: unset; box-sizing: border-box; position: relative; border-radius: 10px; overflow: hidden; background: #11161c; border: 1px solid #26313c; cursor: pointer; }
+  .tile.big { grid-column: span 3; }
+  .tile.big img { object-position: center 45%; }
+  .tile.model { cursor: grab; }
+  .tile:not(.big) .cap { padding: 8px 10px; font-size: 12.5px; }
+  .tile:not(.big) .cap > span > span, .tile:not(.big) .cap .sm { display: none; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tile:hover img { transform: scale(1.04); }
+  .tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cap { all: unset; box-sizing: border-box; position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: end; gap: 10px; padding: 10px 12px; background: #0f1720; color: #c3cbd4; font-size: 13px; line-height: 1.35; }
+  .cap b { display: block; color: #fff; font-size: 14.5px; }
+  .cap .go { background: transparent; font: inherit; flex-shrink: 0; font-weight: 700; color: #fff; border: 1.5px solid #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .cap .go:hover, .tile:hover .go { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .tile .badge { position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--sw); }
+  .tile .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa4b0; font-size: 14px; }
+
+  .board { display: grid; grid-template-columns: 0.95fr 1.2fr 1fr; gap: 0; padding: 0 40px; }
+  .col { padding: 30px 28px 28px; border-right: 1px solid var(--line); }
+  .col:first-child { padding-left: 0; }
+  .col:last-child { border-right: 0; padding-right: 0; }
+  .col h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; font: 800 26px/1.15 "Schibsted Grotesk"; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+  .col h2 span { font: 800 26px "Schibsted Grotesk"; color: var(--accent); }
+  .row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 14px; width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; align-items: center; }
+  .row:hover .t, .row.on .t { color: var(--accent); }
+  .row .t { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.25; transition: color .15s; }
+  .row .r { display: block; font-size: 13px; color: var(--faint); margin: 2px 0 3px; }
+  .row .g { display: block; font-size: 14px; color: var(--soft); line-height: 1.4; }
+  .row img, .row .ph { width: 92px; height: 66px; border-radius: 6px; object-fit: cover; object-position: center; border: 1px solid var(--line); background: #fff; }
+  .row .live { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--sw); margin-left: 6px; }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; min-height: 220px; padding: 18px 40px 16px; font-size: 13px; color: #e7ebef; background: linear-gradient(180deg, rgba(15,23,32,.9) 0%, rgba(15,23,32,.35) 45%, rgba(15,23,32,.8) 100%), url("../../assets/img/my-reservoir.webp") center 45% / cover no-repeat, var(--ink); }
+  .bottom > span:first-child { align-self: start; font-size: 14px; }
+  .bottom .credits { font-size: 12px; color: #d5dbe1; max-width: 70ch; }
+
+  /* drawer */
+  .scrim { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,32,.35); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(1040px, 72vw); background: var(--bg); box-shadow: -12px 0 40px rgba(15,23,32,.18); transform: translateX(102%); transition: transform .35s cubic-bezier(.2,.8,.2,1); display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+  .drawer.on { transform: none; }
+  .close { all: unset; cursor: pointer; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 6px; border: 1.5px solid var(--ink); margin-left: 12px; }
+  .close:hover { background: var(--ink); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .drawer, .scrim, .tile img { transition: none; } }
+
+  /* right: stage */
+  .bar { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 22px 32px 14px; }
+  .bar h2 { margin: 0; font: 800 clamp(22px, 2vw, 30px)/1.1 "Schibsted Grotesk"; letter-spacing: -0.015em; }
+  .bar .sub { margin: 4px 0 0; color: var(--soft); font-size: 15px; }
+  .tabs { display: flex; gap: 4px; background: #e9ecef; padding: 4px; border-radius: 8px; flex-shrink: 0; }
+  .tabs button { all: unset; cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--soft); }
+  .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,32,.12); }
+
+  .view { position: relative; margin: 0 32px; border-radius: 12px; overflow: hidden; background: #0f141a; border: 1px solid var(--line); min-height: 0; }
+  .view.light { background: #fff; }
+  .view iframe, .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .view .hint { position: absolute; left: 14px; bottom: 12px; font-size: 13px; color: #fff; background: rgba(15,20,26,.72); padding: 5px 10px; border-radius: 6px; pointer-events: none; }
+  .view.light .hint { background: rgba(255,255,255,.9); color: var(--ink); border: 1px solid var(--line); }
+  .view .open { position: absolute; right: 12px; top: 12px; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  .view .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa4b0; font-size: 14px; }
+  .legend3d { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; background: rgba(15,20,26,.72); color: #e7ebef; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; }
+  .legend3d button { all: unset; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .legend3d button[aria-pressed="false"] { opacity: .45; }
+  .legend3d i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .toggle { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; }
+  .toggle button { all: unset; cursor: pointer; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,.92); color: var(--ink); }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+  .scale { position: absolute; right: 12px; top: 56px; width: 14px; height: 140px; border-radius: 3px; background: linear-gradient(#d7301f, #fc8d59, #fee08b, #91bfdb, #4575b4); }
+  .scale + .scale-l { position: absolute; right: 32px; top: 52px; height: 150px; display: flex; flex-direction: column; justify-content: space-between; font: 400 11px var(--mono); color: #e7ebef; text-align: right; }
+
+  .gallery { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 2px; background: #0f141a; }
+  .gallery figure { margin: 0; position: relative; overflow: hidden; background: #fff; }
+  .gallery img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; font-size: 12.5px; background: rgba(15,20,26,.78); color: #fff; }
+  .shot { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .shot img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; }
+
+  .textview { position: absolute; inset: 0; padding: clamp(24px, 4vw, 48px); padding-left: calc(46% + clamp(24px, 3vw, 40px)); display: flex; flex-direction: column; justify-content: center; background: #fff; overflow: auto; }
+  .tvimg { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; margin: 0; background: #0f141a; }
+  .tvimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tvimg figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; font-size: 12.5px; background: rgba(15,20,26,.8); color: #fff; }
+  @media (max-width: 960px) { .textview { position: static; padding: 0 0 20px; } .tvimg { position: relative; width: 100%; height: 260px; margin-bottom: 18px; } }
+  .textview .env { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; font-weight: 700; max-width: 30ch; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .textview .problem { color: var(--soft); max-width: 62ch; margin: 0 0 24px; font-size: 17px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 14px 28px 0 0; margin-right: 28px; }
+  .facts b { display: block; font: 500 22px var(--mono); }
+  .facts span { font-size: 13px; color: var(--soft); }
+
+  .detail { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding: 18px 32px 22px; max-height: 34vh; overflow-y: auto; }
+  .detail h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+  .detail ul { margin: 0; padding-left: 1.1em; font-size: 14.5px; }
+  .detail li { margin-bottom: 5px; }
+  .detail li::marker { color: var(--accent); }
+  .detail p { margin: 0 0 12px; font-size: 14.5px; }
+  .result { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .links a { font-size: 14px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; padding: 5px 11px; }
+  .links a:hover { background: var(--ink); color: #fff; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 12.5px; color: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .specs div { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+  .specs b { display: block; font: 500 16px var(--mono); }
+  .specs span { font-size: 12px; color: var(--soft); }
+
+  @media (max-width: 960px) {
+    .topbar { padding: 0 10px; }
+    .links a { padding: 8px 9px; } .links .lbl { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 28px 18px; gap: 24px; }
+    .mosaic { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 230px 150px 150px; }
+    .tile.big { grid-column: span 2; }
+    .tile.model { grid-column: span 2; }
+    .tile.big .cap { font-size: 0; } .tile.big .cap b { font-size: 14px; } .tile.big .cap .go { font-size: 13px; }
+    .board { grid-template-columns: 1fr; padding: 0 18px; }
+    .col, .col:first-child, .col:last-child { padding: 18px 0; border-right: 0; }
+    .drawer { width: 100vw; }
+    .view { margin: 0 16px; min-height: 55vh; }
+    .bar, .detail { padding-left: 16px; padding-right: 16px; }
+    .bar { flex-wrap: wrap; }
+    .detail { grid-template-columns: 1fr; max-height: none; overflow: visible; }
+    .drawer { overflow-y: auto; display: block; }
+  }
+  /* keep keyboard focus visible on controls that reset their styles */
+  .row:focus-visible, .tile:focus-visible, .go:focus-visible, .tabs button:focus-visible, .close:focus-visible, .legend3d button:focus-visible, .toggle button:focus-visible, .links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<a class="brand" id="brand" href="#top" aria-label="Soterios Homenides, back to top"></a>
+<header class="topbar" id="bar"><nav class="links" id="links" aria-label="Contact"></nav></header>
+<div class="page">
+  <section class="intro" id="top">
+    <p id="intro-sub"></p>
+    <div class="clear" id="clear"></div>
+    <span class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll for the work</span>
+  </section>
+  <header class="hero">
+    <div>
+      <h1>Engineer who builds and <em>deploys software</em> in unusual places.</h1>
+      <p id="pitch"></p>
+      <div class="chips" id="chips"></div>
+      <div class="seek" id="seek"></div>
+    </div>
+    <div class="mosaic">
+      <button class="tile big" data-id="nnl"><img src="../../assets/img/li-banner-sub.jpg" alt="USS Nautilus, the first nuclear-powered submarine, running on the surface through dark blue water"><span class="badge">Naval nuclear propulsion</span><span class="cap"><span><b>Naval Nuclear Laboratory · Reactor Protection Analysis Intern</b>Modeled a naval reactor plant's response to an operational transient; report published in a DOE library · Summer 2026</span><span class="go">Open</span></span></button>
+      <div class="tile model" id="hero3d"><span class="badge">3D model</span>
+        <div class="cap"><span><b>FSAE front wing</b></span><button class="go" data-id="fsae">Open</button></div>
+      </div>
+      <button class="tile" data-id="enaact"><img src="../../assets/img/shot-enaact.png" alt="NASA EnAACT Data Desk, campaign map"><span class="badge">Live software</span><span class="cap"><span><b>NASA Data Desk</b></span><span class="go">Open</span></span></button>
+      <button class="tile" data-id="athenian"><img src="../../assets/img/shot-ath.png" alt="Athenian Ice Cream analytics dashboard"><span class="badge">Live software</span><span class="cap"><span><b>Athenian platform</b></span><span class="go">Open</span></span></button>
+    </div>
+  </header>
+  <main class="board" id="board"></main>
+  <footer class="bottom">
+    <span>Select any item to open its live demo, 3D model or details.</span>
+    <span class="credits">New York photos are my own: the Hudson and the Intrepid at sunset, and the Central Park Reservoir.</span>
+  </footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" inert aria-labelledby="title">
+  <div class="bar"><div><h2 id="title"></h2><p class="sub" id="sub"></p></div><div style="display:flex;align-items:center"><div class="tabs" id="tabs"></div><button class="close" id="close" aria-label="Close">Close</button></div></div>
+  <div class="view" id="view"></div>
+  <section class="detail" id="detail"></section>
+</aside>
+
+<script src="../../data/content.js"></script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const P = window.PORTFOLIO, $ = s => document.querySelector(s);
+const asset = p => "../../" + p;
+const esc = s => String(s ?? "");
+
+/* ---------- identity ---------- */
+$("#brand").textContent = P.name;
+$("#intro-sub").textContent = "Mechanical engineer, nuclear concentration · Naval Nuclear Laboratory · NASA field campaign · New York City";
+$("#pitch").textContent = P.pitch;
+$("#clear").innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${P.clearance}<small>U.S. Department of Energy · held during Naval Nuclear Laboratory internship</small></span>`;
+$("#chips").innerHTML = ["B.E. Mechanical Eng. (nuclear), CCNY · " + P.education.when.replace("Expected ", ""), P.location].map(c => `<span>${c}</span>`).join("");
+$("#links").innerHTML = `<a class="mail" href="mailto:${P.links.email}" aria-label="Email ${P.links.email}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span class="lbl">${P.links.email}</span></a><a href="${P.links.linkedin}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="lbl">LinkedIn</span></a><a href="${P.links.github}" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lbl">GitHub</span></a>`;
+
+/* ---------- name: big over the skyline, slides and shrinks into the top-left ---------- */
+(() => {
+  const brand = $("#brand"), bar = $("#bar"), intro = $("#top"), sub = $("#intro-sub"), cue = intro.querySelector(".cue");
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let small, big, x0, y0, x1 = 0, y1 = 0, dist;
+  function measure() {
+    const mobile = innerWidth < 960;
+    small = 18; big = Math.min(mobile ? innerWidth / 6.4 : innerWidth / 8.2, 176);
+    brand.style.fontSize = small + "px";
+    const w = brand.offsetWidth; // width at small size
+    x1 = mobile ? 18 : 40; y1 = (60 - small) / 2;
+    x0 = mobile ? 18 : 36;
+    big = Math.min(big, (innerWidth - x0 - 20) * small / w); // never wider than the screen
+    y0 = sub.offsetTop - big * 1.12;
+    dist = Math.max(200, y0 - y1 + intro.offsetHeight * 0.25);
+    update();
+  }
+  function update() {
+    const t = Math.min(1, Math.max(0, scrollY / dist)), k = ease(t);
+    const scale = (big + (small - big) * k) / small;
+    brand.style.transform = `translate(${x0 + (x1 - x0) * k}px, ${y0 + (y1 - y0) * k}px) scale(${scale})`;
+    bar.classList.toggle("solid", scrollY > intro.offsetHeight - 70);
+    const fade = 1 - Math.min(1, scrollY / (dist * 0.5));
+    sub.style.opacity = cue.style.opacity = fade;
+  }
+  let raf = 0;
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+  addEventListener("resize", measure);
+  document.fonts.ready.then(measure); measure();
+  brand.addEventListener("click", ev => { ev.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+})();
+$("#seek").innerHTML = `<b>Looking for:</b> ${P.seeking}`;
+
+/* ---------- entries ---------- */
+const byId = id => P.jobs.find(j => j.id === id) || P.projects.find(p => p.id === id);
+function entryFor(id) {
+  if (id === "coursework") return { kind: "course", id, t: "Nuclear engineering coursework", r: "CCNY · 2025–26", d: null };
+  const j = P.jobs.find(x => x.id === id);
+  if (j) return { kind: "job", id, t: j.orgShort || j.org, r: `${j.role} · ${j.when}`, d: j };
+  const p = P.projects.find(x => x.id === id);
+  return { kind: "project", id, t: p.name, r: (p.context.split("·")[0].trim()) + (p.when ? ` · ${p.when}` : ""), d: p };
+}
+const thumbs = { enaact: "assets/img/shot-enaact.png", athenian: "assets/img/shot-ath.png", fsae: "assets/img/wing-b1_3d_m-loft-single-element-wake-velocity.jpg", cpu: "assets/img/cpu-thermal-camera.jpg" };
+const liveTag = { enaact: "Live demo", athenian: "Live demo", fsae: "3D model", cpu: "3D model", openmc: "Interactive" };
+$("#board").innerHTML = P.sections.map(sec => `
+  <section class="col">
+    <h2>${sec.name}<span>${sec.items.length}</span></h2>
+    ${sec.items.map(it => {
+      const e = entryFor(it.ref);
+      const t = it.title || e.t, r = it.sub || e.r;
+      const tag = it.view === "Team site" ? "Live site" : liveTag[it.ref];
+      const th = it.view === "Team site" ? "assets/img/shot-wing-site.png" : sec.name === "Software Development" ? thumbs[it.ref] : (P.covers[it.ref] || {}).src;
+      return `<button class="row" data-id="${it.ref}" data-view="${it.view || ""}">
+        <span><span class="t">${t}${tag ? `<span class="live">${tag}</span>` : ""}</span><span class="r">${r}</span><span class="g">${it.glance}</span></span>
+        ${th ? `<img src="${asset(th)}" alt="" loading="lazy"${th.includes("wing-site") ? ' style="object-position:62% 50%"' : th.includes("shot-") ? ' style="object-position:top left"' : ""}>` : ""}
+      </button>`;
+    }).join("")}
+  </section>`).join("");
+let lastRow = null;
+document.querySelector(".mosaic").addEventListener("click", ev => { const b = ev.target.closest("[data-id]"); if (b) { lastRow = b; select(b.dataset.id, b.dataset.view); } });
+$("#board").addEventListener("click", ev => { const b = ev.target.closest(".row"); if (b) { lastRow = b; select(b.dataset.id, b.dataset.view); } });
+$("#close").onclick = closeDrawer; $("#scrim").onclick = closeDrawer;
+addEventListener("keydown", ev => { if (ev.key === "Escape" && $("#drawer").classList.contains("on")) closeDrawer(); });
+function closeDrawer() {
+  $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); $("#drawer").inert = true; document.body.style.overflow = ""; $("#scrim").classList.remove("on");
+  document.querySelectorAll(".row.on").forEach(r => r.classList.remove("on"));
+  if (cleanup) { cleanup(); cleanup = null; }
+  $("#view").innerHTML = "";
+  history.replaceState(null, "", location.pathname + location.search);
+  if (lastRow) lastRow.focus();
+}
+
+/* ---------- exhibits: what the stage shows for each entry ---------- */
+const exhibits = {
+  enaact: [
+    { label: "Live demo", type: "iframe", url: "https://enaact-data-desk.fly.dev", hint: "This is the real app with made-up data. Click routes, try Calendar and Availability." },
+    { label: "Screenshot", type: "shot", src: "assets/img/shot-enaact.png" },
+    { label: "In the field", type: "gallery", items: () => [P.covers.enaact].map(c => ({ src: c.src, alt: c.alt, caption: c.credit })) },
+  ],
+  athenian: [
+    { label: "Live demo", type: "iframe", url: "https://athenianicecream-demo.fly.dev", hint: "The real app, generated from fictional data. Try Enter sales and Receivables." },
+    { label: "Screenshot", type: "shot", src: "assets/img/shot-ath.png" },
+    { label: "The business", type: "gallery", items: () => [P.covers.athenian].map(c => ({ src: c.src, alt: c.alt, caption: c.credit })) },
+  ],
+  fsae: [
+    { label: "3D model", type: "wing", hint: "Drag to rotate · scroll to zoom · click a part type to hide it" },
+    { label: "CFD", type: "gallery", items: () => P.projects.find(p => p.id === "fsae").media.slice(1).concat([{ src: "assets/img/wing-a2_2d_single-vs-dual-element-velocity.jpg", caption: "2D CFD: dual-element (left) against single-element (right) velocity near the ground." }]) },
+    { label: "Team site", type: "iframe", url: "https://ccfr-front-wing.fly.dev", hint: "The team's walkthrough site, which I built." },
+  ],
+  cpu: [
+    { label: "3D model", type: "heatsink", hint: "Drag to rotate. An illustrative model of the circular cooler, not the ANSYS result." },
+    { label: "Test rig & results", type: "gallery", items: () => P.projects.find(p => p.id === "cpu").media },
+  ],
+  openmc: [
+    { label: "Fuel geometry", type: "fuel", hint: "Hover a layer to name it." },
+  ],
+};
+
+let cleanup = null;
+function select(id, view) {
+  if (id !== "coursework" && !byId(id)) return;
+  const e = entryFor(id);
+  document.querySelectorAll(".row").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  history.replaceState(null, "", "#" + id);
+  $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); $("#drawer").inert = false; document.body.style.overflow = "hidden"; $("#scrim").classList.add("on");
+  setTimeout(() => $("#close").focus(), 50);
+  const d = e.d;
+  if (e.kind === "job") {
+    $("#title").textContent = d.org;
+    $("#sub").textContent = `${d.role} · ${d.when} · ${d.where}`;
+  } else if (e.kind === "project") {
+    $("#title").textContent = d.name;
+    $("#sub").textContent = d.context + (d.when ? ` · ${d.when}` : "");
+  } else {
+    $("#title").textContent = "Nuclear engineering coursework";
+    $("#sub").textContent = P.education.school;
+  }
+  const ex = exhibits[id] || [{ label: "Summary", type: "text" }];
+  $("#tabs").innerHTML = ex.length > 1 ? ex.map((x, i) => `<button data-i="${i}">${x.label}</button>`).join("") : "";
+  $("#tabs").onclick = ev => { const b = ev.target.closest("button"); if (b) show(e, ex, +b.dataset.i); };
+  show(e, ex, Math.max(0, ex.findIndex(x => x.label === view)));
+  renderDetail(e);
+}
+
+function show(e, ex, i) {
+  $("#tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+  if (cleanup) { cleanup(); cleanup = null; }
+  const v = $("#view"), x = ex[i];
+  v.className = "view"; v.innerHTML = "";
+  if (x.type === "iframe") {
+    v.innerHTML = `<div class="loading">Loading the live app…</div><iframe src="${x.url}" title="${e.t} live demo" loading="lazy"></iframe><a class="open" href="${x.url}" target="_blank" rel="noopener">Open full screen ↗</a>${x.hint ? `<span class="hint">${x.hint}</span>` : ""}`;
+  } else if (x.type === "shot") {
+    v.innerHTML = `<div class="shot"><img src="${asset(x.src)}" alt=""></div>`;
+  } else if (x.type === "gallery") {
+    const items = x.items();
+    v.innerHTML = `<div class="gallery">${items.map(m => `<figure><img src="${asset(m.src)}" alt="${esc(m.alt || m.caption)}" loading="lazy"><figcaption>${m.caption}</figcaption></figure>`).join("")}</div>`;
+  } else if (x.type === "wing") {
+    cleanup = wingViewer(v, x.hint);
+  } else if (x.type === "heatsink") {
+    cleanup = heatsinkViewer(v, x.hint);
+  } else if (x.type === "fuel") {
+    v.classList.add("light"); fuelGraphic(v, x.hint);
+  } else {
+    v.classList.add("light"); textView(v, e);
+  }
+}
+
+const cover = id => { const c = P.covers[id]; return c ? `<figure class="tvimg"><img src="${asset(c.src)}" alt="${c.alt}"><figcaption>${c.credit}</figcaption></figure>` : ""; };
+function textView(v, e) {
+  const d = e.d;
+  if (e.kind === "course") {
+    v.innerHTML = `<div class="textview">${cover("coursework")}<p class="env">${P.education.degree}</p>${P.education.courses.map(c => `<p class="problem"><b style="color:var(--ink)">${c.name} (${c.when}).</b> ${c.text}</p>`).join("")}</div>`;
+    return;
+  }
+  const facts = {
+    stantec: [["20,000+", "records cleaned and analyzed"], ["700+", "traffic count sites"], ["3,000+", "road miles"], ["30 mi", "highway segment balanced"]],
+    nnl: [["4", "levels of management reviews"], ["DOE L", "security clearance"], ["NNPP", "documentation standard"]],
+    icorps: [["20+", "customer discovery interviews"]],
+  }[e.id] || [];
+  const env = d.environment || d.context;
+  const prob = d.problem || d.summary;
+  v.innerHTML = `<div class="textview">${cover(e.id)}<p class="env">${env}.</p><p class="problem">${prob}</p>${facts.length ? `<div class="facts">${facts.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>` : ""}</div>`;
+}
+
+function renderDetail(e) {
+  const d = e.d, el = $("#detail");
+  if (e.kind === "course") {
+    el.innerHTML = `<div><h3>Concentration coursework</h3><p>${P.education.coursework.join(" · ")}</p></div><div><h3>Applied in</h3><p>Reactor protection analysis at the Naval Nuclear Laboratory, and the OpenMC fuel models.</p></div>`;
+    return;
+  }
+  const did = d.did || d.detail || [];
+  const links = d.links || (d.demo ? [d.demo] : d.link ? [d.link] : []);
+  el.innerHTML = `
+    <div>
+      ${e.kind === "job" ? `<h3>The problem</h3><p>${d.problem}</p>` : `<p>${d.summary}</p>`}
+      ${did.length ? `<h3>What I did</h3><ul>${did.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+    </div>
+    <div>
+      ${d.specs ? `<div class="specs">${d.specs.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>` : ""}
+      ${d.outcome ? `<h3>Result</h3><p class="result">${d.outcome}</p>` : ""}
+      ${d.reflection ? `<h3>Looking back</h3><p>${d.reflection}</p>` : ""}
+      ${d.extra ? `<p>${d.extra}</p>` : ""}
+      ${links.length ? `<div class="links">${links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>` : ""}
+      <div class="tags">${(d.tags || []).map(t => `<span>${t}</span>`).join("")}</div>
+    </div>`;
+  el.scrollTop = 0;
+}
+
+/* ---------- three.js helpers ---------- */
+function makeScene(v, bg) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  v.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(bg);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches; controls.autoRotateSpeed = 0.8;
+  renderer.domElement.addEventListener("pointerdown", () => controls.autoRotate = false, { once: true });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 3, 2); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(-2, 1, -1.5); scene.add(fill);
+  let raf, alive = true, visible = true;
+  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; }); io.observe(v);
+  const resize = () => { const w = v.clientWidth, h = v.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(v); resize();
+  const loop = () => { if (!alive) return; if (visible && !document.hidden) { controls.update(); renderer.render(scene, camera); } raf = requestAnimationFrame(loop); };
+  loop();
+  return { scene, camera, controls, renderer, dispose: () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); renderer.dispose(); } };
+}
+
+function frame(camera, controls, obj, dir) {
+  const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const r = size.length() / 2;
+  camera.position.copy(c).add(new THREE.Vector3(...dir).normalize().multiplyScalar(r * 2.6));
+  camera.near = r / 50; camera.far = r * 20; camera.updateProjectionMatrix();
+  controls.target.copy(c); controls.update();
+}
+
+function wingViewer(v, hint) {
+  const S = makeScene(v, 0x11161c);
+  v.insertAdjacentHTML("beforeend", `<div class="loading">Loading the wing model…</div><span class="hint">${hint}</span>`);
+  const colors = { primary: 0xf08a3c, secondary: 0x4cc38a, tertiary: 0x5b8def, center: 0xef7fa9, wall: 0xb9b4e8, rib: 0x9aa3ad, dowel: 0x56606b };
+  const names = { primary: "Main element (E423)", secondary: "Second element (S1223)", tertiary: "Third element (S1223)", center: "M-shaped center", wall: "Endplates", rib: "Ribs", dowel: "Rods" };
+  const PERM = new THREE.Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1);
+  const groups = {};
+  new GLTFLoader().load(asset("assets/models/wing.glb"), gltf => {
+    v.querySelector(".loading")?.remove();
+    const root = new THREE.Group();
+    gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse(m => {
+      if (!m.isMesh) return;
+      const cat = (m.userData && m.userData.category) || "rib";
+      const g = m.geometry.clone(); g.applyMatrix4(m.matrixWorld); g.applyMatrix4(PERM); g.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({ color: colors[cat] ?? 0x9aa3ad, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide, transparent: cat === "wall", opacity: cat === "wall" ? 0.55 : 1 });
+      const mesh = new THREE.Mesh(g, mat);
+      (groups[cat] ||= new THREE.Group()).add(mesh);
+    });
+    Object.values(groups).forEach(gr => root.add(gr));
+    const c = new THREE.Box3().setFromObject(root).getCenter(new THREE.Vector3()); root.position.sub(c);
+    S.scene.add(root);
+    const grid = new THREE.GridHelper(4, 40, 0x2a333d, 0x1d242c); grid.position.y = new THREE.Box3().setFromObject(root).min.y - 0.02; S.scene.add(grid);
+    frame(S.camera, S.controls, root, [0.9, 0.55, 1.1]);
+    const leg = document.createElement("div"); leg.className = "legend3d";
+    leg.innerHTML = Object.keys(names).filter(k => groups[k]).map(k => `<button aria-pressed="true" data-k="${k}"><i style="background:#${colors[k].toString(16).padStart(6, "0")}"></i>${names[k]}</button>`).join("");
+    leg.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); groups[b.dataset.k].visible = on; };
+    v.appendChild(leg);
+  }, undefined, () => { const l = v.querySelector(".loading"); if (l) l.textContent = "The 3D model couldn't load. Try the Team site tab."; });
+  return S.dispose;
+}
+
+// Hero: the same wing model, no legend, slow turn; drag to rotate.
+function heroWing(v) {
+  const S = makeScene(v, 0x11161c);
+  S.controls.enableZoom = false; S.controls.autoRotateSpeed = 1.2;
+  // On touch screens the small hero tile must not swallow page scrolling: it turns on its own; the full viewer is one tap away.
+  if (matchMedia("(pointer: coarse)").matches) { S.controls.enableRotate = false; S.renderer.domElement.style.touchAction = "pan-y"; }
+  v.prepend(S.renderer.domElement);
+  v.insertAdjacentHTML("beforeend", `<div class="loading">Loading the wing model…</div>`);
+  const colors = { primary: 0xf08a3c, secondary: 0x4cc38a, tertiary: 0x5b8def, center: 0xef7fa9, wall: 0xb9b4e8, rib: 0x9aa3ad, dowel: 0x56606b };
+  const PERM = new THREE.Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1);
+  new GLTFLoader().load(asset("assets/models/wing.glb"), gltf => {
+    v.querySelector(".loading")?.remove();
+    const root = new THREE.Group();
+    gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse(m => {
+      if (!m.isMesh) return;
+      const cat = (m.userData && m.userData.category) || "rib";
+      const g = m.geometry.clone(); g.applyMatrix4(m.matrixWorld); g.applyMatrix4(PERM); g.computeVertexNormals();
+      root.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: colors[cat] ?? 0x9aa3ad, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide, transparent: cat === "wall", opacity: cat === "wall" ? 0.55 : 1 })));
+    });
+    const c = new THREE.Box3().setFromObject(root).getCenter(new THREE.Vector3()); root.position.sub(c);
+    S.scene.add(root);
+    const grid = new THREE.GridHelper(4, 40, 0x2a333d, 0x1d242c); grid.position.y = new THREE.Box3().setFromObject(root).min.y - 0.02; S.scene.add(grid);
+    frame(S.camera, S.controls, root, [0.9, 0.5, 1.1]);
+  }, undefined, () => { const l = v.querySelector(".loading"); if (l) l.textContent = "The 3D model couldn't load."; });
+}
+
+function heatsinkViewer(v, hint) {
+  const S = makeScene(v, 0x11161c);
+  v.insertAdjacentHTML("beforeend", `<span class="hint">${hint}</span><div class="toggle"><button aria-pressed="true" data-m="heat">Temperature</button><button aria-pressed="false" data-m="metal">Aluminum</button></div><div class="scale"></div><div class="scale-l"><span>hot</span><span>cool</span></div>`);
+  // Circular stock cooler: solid core, radial fins, four mounting arms (dimensions illustrative).
+  const root = new THREE.Group();
+  const heat = t => new THREE.Color().setHSL(0.66 * t, 0.85, 0.52); // t: 0 hot (red) → 1 cool (blue)
+  const meshes = [];
+  const add = (geo, t, pos, rotY = 0) => {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: heat(t), roughness: 0.5, metalness: 0.1 }));
+    m.position.copy(pos); m.rotation.y = rotY; m.userData.t = t; root.add(m); meshes.push(m);
+  };
+  add(new THREE.CylinderGeometry(0.22, 0.22, 0.42, 48), 0.02, new THREE.Vector3(0, 0, 0));
+  const N = 72;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2, segs = 4;
+    for (let s = 0; s < segs; s++) {
+      const r0 = 0.22 + s * 0.11, t = 0.15 + s * 0.24;
+      add(new THREE.BoxGeometry(0.11, 0.42, 0.012), t, new THREE.Vector3(Math.cos(a) * (r0 + 0.055), 0, Math.sin(a) * (r0 + 0.055)), -a);
+    }
+  }
+  for (let k = 0; k < 4; k++) {
+    const a = Math.PI / 4 + k * Math.PI / 2;
+    add(new THREE.BoxGeometry(0.8, 0.05, 0.06), 0.6, new THREE.Vector3(Math.cos(a) * 0.55, -0.185, Math.sin(a) * 0.55), -a);
+    add(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 20), 0.95, new THREE.Vector3(Math.cos(a) * 0.95, -0.185, Math.sin(a) * 0.95));
+  }
+  S.scene.add(root);
+  frame(S.camera, S.controls, root, [1, 0.9, 1.2]);
+  const tog = v.querySelector(".toggle");
+  tog.onclick = ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    tog.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const metal = b.dataset.m === "metal";
+    meshes.forEach(m => { m.material.color = metal ? new THREE.Color(0xb8bec6) : heat(m.userData.t); m.material.metalness = metal ? 0.7 : 0.1; m.material.roughness = metal ? 0.35 : 0.5; });
+    v.querySelector(".scale").style.display = v.querySelector(".scale-l").style.display = metal ? "none" : "";
+  };
+  return S.dispose;
+}
+
+function fuelGraphic(v, hint) {
+  // Layer order from the OpenMC repo README. Radii are drawn for legibility, not to scale.
+  const pin = [["Water moderator", "#cfe3f5"], ["Zirconium cladding", "#a7adb5"], ["Gap", "#ffffff"], ["UO₂ fuel", "#e8590c"]];
+  const triso = [["Graphite matrix", "#3b3f45"], ["Outer pyrolytic carbon", "#6c727a"], ["Silicon carbide", "#c9a227"], ["Inner pyrolytic carbon", "#8d949c"], ["Buffer (porous carbon)", "#b8bec6"], ["Fuel kernel (14% enriched)", "#e8590c"]];
+  const ring = (cx, cy, list, R) => list.map(([n, c], i) => `<circle cx="${cx}" cy="${cy}" r="${R * (1 - i / (list.length + 0.6))}" fill="${c}" stroke="#0f1720" stroke-width="1" data-n="${n}"><title>${n}</title></circle>`).join("");
+  v.innerHTML = `
+    <svg viewBox="0 0 900 460" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Cross-sections of a PWR fuel pin cell and a TRISO fuel particle">
+      <rect x="40" y="70" width="300" height="300" fill="#cfe3f5" stroke="#0f1720" data-n="Water moderator (reflective boundary)"><title>Water moderator</title></rect>
+      ${ring(190, 220, pin.slice(1), 110)}
+      <text x="190" y="410" text-anchor="middle" font-size="18" font-weight="700" fill="#0f1720">PWR pin cell → k-effective</text>
+      <rect x="500" y="70" width="300" height="300" fill="#3b3f45" stroke="#0f1720" data-n="Graphite matrix, reflective 1 cm cube"><title>Graphite matrix</title></rect>
+      ${ring(650, 220, triso.slice(1), 130)}
+      <text x="650" y="410" text-anchor="middle" font-size="18" font-weight="700" fill="#0f1720">TRISO particle → k-infinity</text>
+      <text id="fuelLabel" x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#e8590c"></text>
+    </svg><span class="hint">${hint}</span>`;
+  const label = v.querySelector("#fuelLabel");
+  v.querySelectorAll("[data-n]").forEach(el => { el.style.cursor = "pointer"; el.addEventListener("mouseenter", () => label.textContent = el.dataset.n); });
+  label.textContent = "Hover a layer";
+}
+
+/* ---------- start ---------- */
+heroWing($("#hero3d"));
+if (location.hash.length > 1) select(location.hash.slice(1));
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && !document.querySelector(`.row.on[data-id="${id}"]`)) select(id); });
+</script>
+</body>
+</html>

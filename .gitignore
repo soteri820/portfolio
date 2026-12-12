@@ -1,0 +1,12 @@
+# Private: old copy of the bookkeeping app, includes a real business database
+ATH/
+*.db
+
+# Built output (recreate with make-deploy.ps1)
+deploy/
+
+# Rejected design directions and local tool state
+_archive/
+.impeccable/
+.claude/
+PRODUCT.md
