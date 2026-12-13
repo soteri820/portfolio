@@ -8,11 +8,11 @@
 window.PORTFOLIO = {
   name: "Soterios Homenides",
   short: "Soterios",
-  pitch: "Mechanical engineer with hands-on work on naval reactors, a NASA field campaign on New York's streets and Texas toll roads. I build and deploy the software those operations need.",
-  plain: "Mechanical engineer (nuclear concentration) with a wide range of real-world engineering experience, now focused on deploying software into unusual operating environments.",
-  seeking: "Deployment strategist and forward-deployed roles at startups and companies with unusual environments.",
+  pitch: "I've modeled a naval reactor transient at the Naval Nuclear Laboratory, led a NASA-funded air-quality field campaign in New York, cleaned traffic data for a Texas toll authority, and led my team's Formula SAE front wing.\nI solve real-world problems for the people who struggle with them.",
+  plain: "Mechanical engineer (nuclear concentration) with a record of taking on very different real-world problems, from reactor safety analysis to field operations and small-business systems.",
+  seeking: "Forward-deployed and deployment strategy roles where the problems are varied, hands-on and out in the field.",
   location: "New York City",
-  clearance: "Active DOE L security clearance",
+  clearance: "Active Security Clearance",
   links: {
     email: "shomenides@gmail.com",
     linkedin: "https://www.linkedin.com/in/soterios-homenides/",
@@ -20,20 +20,21 @@ window.PORTFOLIO = {
   },
   education: {
     school: "The City College of New York (CUNY), Grove School of Engineering",
-    degree: "B.E. Mechanical Engineering, concentration in Nuclear Reactor Design",
-    when: "Expected Dec 2026",
+    degree: "B.E. Mechanical Engineering, concentration in Nuclear Engineering",
+    when: "Completed Fall 2026",
     gpa: "3.65",
     coursework: ["Reactor Physics", "Thermal Hydraulics", "Nuclear Reactor Design", "Operations & Safety"],
     courses: [
       { name: "Thermal Hydraulics", when: "Fall 2025", text: "Fluid dynamics and heat transfer behind reactor operation: void coefficients and stability, pump curves, convective cooling across flow regimes, pool boiling, critical heat flux and Leidenfrost conditions." },
-      { name: "Reactor Safety and Design", when: "Spring 2026", text: "PWR and BWR operation, Gen III/III+ passive safety, Gen IV fast and molten-salt concepts, ECCS and loss-of-coolant accidents, criticality and control-rod design, fuel assemblies, enrichment and supply chain. Case studies: CANDU, RBMK, Three Mile Island." }
+      { name: "Reactor Safety and Design", when: "Spring 2026", text: "PWR and BWR operation, Gen III/III+ passive safety, Gen IV fast and molten-salt concepts, ECCS and loss-of-coolant accidents, criticality and control-rod design, fuel assemblies, enrichment and supply chain. Case studies: CANDU, RBMK, Three Mile Island." },
+      { name: "Reactor Physics", when: "Fall 2026", text: "How neutrons sustain a chain reaction: neutron interactions and cross sections, fission and the neutron life cycle, criticality and the six-factor formula, one-group diffusion theory, point reactor kinetics with delayed neutrons, and reactivity feedback from fuel and moderator temperature." }
     ]
   },
 
   // The through-line, stated as evidence.
   proof: [
     { k: "Asked for a spreadsheet", v: "Shipped a live operations dashboard for a NASA-funded field campaign, shown at NASA's quarterly grant-program meeting." },
-    { k: "Asked to “get the records digital”", v: "Deployed a self-hosted bookkeeping platform for a family business. It saves about 3 hours a week." },
+    { k: "Asked to “get the records digital”", v: "Deployed a self-hosted bookkeeping platform for a family business. It saves hours on administrative work and turns the sales records into business insights." },
     { k: "Asked for rigor", v: "Wrote a reactor-protection technical report to Naval Nuclear Propulsion Program standards, published in a DOE document library." }
   ],
 
@@ -69,9 +70,9 @@ window.PORTFOLIO = {
       { ref: "icorps", glance: "20+ customer interviews testing demand for a hydrogen boiler retrofit." },
       { ref: "coursework", glance: "Reactor physics, thermal hydraulics, reactor design, operations and safety." }
     ] },
-    { name: "Software Development", items: [
+    { name: "Tools I Built", items: [
       { ref: "enaact", glance: "Asked for a spreadsheet; shipped a live operations dashboard for 19 routes and about 10 collectors." },
-      { ref: "athenian", glance: "Built and self-hosted a bookkeeping platform for the family business; saves about 3 hours a week." },
+      { ref: "athenian", glance: "Built and self-hosted a bookkeeping platform for the family business; saves hours on admin work and surfaces business insights." },
       { ref: "fsae", view: "Team site", title: "Front wing 3D site", sub: "Senior design team site", glance: "Built the team's interactive 3D walkthrough of the wing and its CFD." }
     ] }
 
@@ -95,7 +96,7 @@ window.PORTFOLIO = {
       ],
       outcome: "The report was published in a DOE document library.",
       software: false,
-      tags: ["Reactor safety", "Transient analysis", "Technical writing", "DOE L clearance"]
+      tags: ["Reactor safety", "Transient analysis", "Technical writing", "Active Security Clearance"]
     },
     {
       id: "enaact",
@@ -141,7 +142,7 @@ window.PORTFOLIO = {
         "Self-hosted on a Raspberry Pi with no public exposure (Tailscale), encrypted backups, auto-rollback deploys and an audit trail",
         "Built with AI-assisted development (Claude Code); published a public demo generated entirely from fake data"
       ],
-      outcome: "Invoicing and analytics are automated, saving about 3 hours a week. 118 customers on 8 routes moved off paper.",
+      outcome: "Invoicing and analytics are automated, saving hours on administrative tasks and generating business insights. 118 customers on 8 routes moved off paper.",
       software: true,
       demo: { label: "Public demo (fake data)", url: "https://athenianicecream-demo.fly.dev" },
       media: [

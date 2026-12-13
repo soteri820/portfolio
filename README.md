@@ -1,8 +1,8 @@
 # Soterios Homenides: portfolio
 
-Personal portfolio site. Mechanical engineer (nuclear concentration, CCNY, Dec 2026) with an active DOE L security clearance, who builds and deploys software for real-world operations.
+Personal portfolio site. Mechanical engineer (B.E., nuclear concentration, City College of New York, completed Fall 2026) with an Active Security Clearance, who builds and deploys software for real-world operations.
 
-The page opens on my name, my clearance and a New York photo I took. Below that, everything I've worked on sits on one board in three columns: **Internships**, **Engineering** and **Software Development**. Select any item to open a side panel with its live demo, 3D model, photos and full write-up.
+The page opens on my name, my clearance and a New York photo I took. Below that, everything I've worked on sits on one board in three columns: **Internships**, **Engineering** and **Tools I Built**. Select any item to open a side panel with its live demo, 3D model, photos and full write-up.
 
 ## What's on it
 
@@ -57,7 +57,7 @@ Alternatively, GitHub Pages can serve this repo as-is: the root `index.html` for
 
 ## Picture credits
 
-- New York photos (Hudson and the Intrepid at sunset, Central Park Reservoir, Shepard Hall), LinkedIn post photos and project figures: my own.
+- New York photos (the Concorde at the Intrepid Museum, me on the Lower Manhattan waterfront, Central Park Reservoir, Shepard Hall), LinkedIn post photos and project figures: my own.
 - USS Nautilus (SSN-571): U.S. Navy photo, public domain.
 - TRISO fuel particle: U.S. Department of Energy, public domain.
 - Advanced Test Reactor core: Idaho National Laboratory, public domain.
