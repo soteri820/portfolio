@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soterios Homenides — Engineer who deploys software in unusual places</title>
+<title>Soterios Homenides — Engineer by training, problem solver by nature</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,8 @@
 
   /* overview */
   .page { min-height: 100vh; display: grid; grid-template-rows: auto auto 1fr auto; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding: 56px 40px 52px; color: #fff; background: var(--ink); }
+  .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: center; min-height: clamp(520px, 44vw, 680px); padding: 56px 40px 52px; color: #fff; background: var(--ink); }
+  .hero > div { position: relative; z-index: 1; }
   /* top bar + name intro */
   .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 60px; display: flex; justify-content: flex-end; align-items: center; padding: 0 40px; transition: background-color .25s, box-shadow .25s; }
   .topbar.solid { background: var(--ink); box-shadow: 0 2px 14px rgba(15,23,32,.25); }
@@ -40,47 +41,77 @@
   .links a.mail:hover { background: #fff; color: var(--ink); }
   .links svg { width: 17px; height: 17px; flex-shrink: 0; }
   .brand { position: fixed; z-index: 41; top: 0; left: 0; margin: 0; color: #fff; font: 800 18px/1 "Schibsted Grotesk"; letter-spacing: -0.035em; text-decoration: none; transform-origin: 0 0; white-space: nowrap; }
-  .intro { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 40px 44px; color: #fff; background: linear-gradient(180deg, rgba(15,23,32,.55) 0%, rgba(15,23,32,.2) 40%, rgba(15,23,32,.85) 100%), url("../../assets/img/my-hudson-sunset.webp") center 50% / cover no-repeat, var(--ink); }
+  .intro { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 40px 44px; color: #fff; background: linear-gradient(180deg, rgba(15,23,32,.55) 0%, rgba(15,23,32,.2) 40%, rgba(15,23,32,.85) 100%), url("../../assets/img/intrepid-concorde.webp") center 55% / cover no-repeat, var(--ink); }
   .intro p { margin: 0; font-size: clamp(17px, 1.6vw, 22px); font-weight: 500; color: #e7ebef; max-width: 60ch; }
   .intro .cue { margin-top: 18px; font-size: 13px; color: #d5dbe1; display: inline-flex; gap: 8px; align-items: center; }
   .intro .cue svg { width: 16px; height: 16px; }
   h1 { font: 800 clamp(36px, 4.6vw, 74px)/0.98 "Schibsted Grotesk"; letter-spacing: -0.035em; margin: 0 0 18px; text-wrap: balance; }
   h1 em { font-style: normal; color: var(--accent); }
   .hero p { margin: 0 0 20px; color: #c3cbd4; font-size: 17px; max-width: 54ch; }
+  #pitch { white-space: pre-line; }
   .intro .clear { align-self: flex-start; margin: 20px 0 0; padding: 12px 20px 12px 14px; }
   .intro .clear span { font-size: clamp(18px, 1.7vw, 24px); }
   .intro .clear svg { width: 28px; height: 28px; }
   .clear { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 10px 16px 10px 12px; border-radius: 8px; background: var(--accent); color: var(--ink); }
   .clear span { font-weight: 800; font-size: 18px; line-height: 1.2; }
   .clear small { display: block; font-weight: 500; font-size: 13px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-  .chips span { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid #36424f; color: #c3cbd4; }
+  /* degree: its own block, on white so the college's purple seal reads true */
+  .degree { display: flex; align-items: center; gap: 18px; width: fit-content; max-width: 100%; margin: 4px 0 22px; padding: 14px 20px 14px 16px; background: #fff; border-radius: 10px; color: var(--ink); }
+  .degree img { height: 52px; width: auto; flex-shrink: 0; }
+  .degree div { padding-left: 18px; border-left: 1px solid var(--line); line-height: 1.35; }
+  .degree b { display: block; font-size: 16px; }
+  .degree span { display: block; font-size: 14px; color: var(--soft); }
+  .degree .done { margin-top: 2px; font-weight: 700; color: var(--ink); }
+  @media (max-width: 600px) { .degree { flex-direction: column; align-items: flex-start; gap: 10px; } .degree img { height: 44px; } .degree div { padding-left: 0; border-left: 0; } }
   .seek { font-size: 14px; color: #c3cbd4; max-width: 56ch; }
   .seek b { color: #fff; }
 
-  .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1.7fr 1fr; gap: 10px; height: clamp(360px, 36vw, 480px); }
-  .tile { all: unset; box-sizing: border-box; position: relative; border-radius: 10px; overflow: hidden; background: #11161c; border: 1px solid #26313c; cursor: pointer; }
-  .tile.big { grid-column: span 3; }
-  .tile.big img { object-position: center 45%; }
-  .tile.model { cursor: grab; }
-  .tile:not(.big) .cap { padding: 8px 10px; font-size: 12.5px; }
-  .tile:not(.big) .cap > span > span, .tile:not(.big) .cap .sm { display: none; }
-  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .tile:hover img { transform: scale(1.04); }
-  .tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .cap { all: unset; box-sizing: border-box; position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: end; gap: 10px; padding: 10px 12px; background: #0f1720; color: #c3cbd4; font-size: 13px; line-height: 1.35; }
-  .cap b { display: block; color: #fff; font-size: 14.5px; }
-  .cap .go { background: transparent; font: inherit; flex-shrink: 0; font-weight: 700; color: #fff; border: 1.5px solid #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-  .cap .go:hover, .tile:hover .go { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-  .tile .badge { position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--sw); }
-  .tile .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa4b0; font-size: 14px; }
+  /* the whole waterfront photo fills the right of the section and fades into the dark behind the tagline */
+  .portrait { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; margin: 0; }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+
+  /* featured work: one project at a time, crossfading */
+  .featured { background: var(--ink); color: #fff; padding: 0 40px 52px; }
+  .fhead { display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; flex-wrap: wrap; padding-top: 30px; margin-bottom: 18px; border-top: 1px solid #26313c; }
+  .fhead h2 { margin: 0; font: 800 26px/1.15 "Schibsted Grotesk"; letter-spacing: -0.02em; }
+  .ftabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ftabs button { all: unset; cursor: pointer; position: relative; overflow: hidden; font-size: 13.5px; font-weight: 700; color: #c3cbd4; padding: 7px 13px; border-radius: 6px; border: 1px solid #36424f; }
+  .ftabs button:hover { color: #fff; border-color: #6b7785; }
+  .ftabs button[aria-selected="true"] { color: var(--ink); background: #fff; border-color: #fff; }
+  .ftabs button::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); }
+  .featured.playing .ftabs button[aria-selected="true"]::after { animation: fprog var(--fdur, 7s) linear forwards; }
+  @keyframes fprog { to { width: 100%; } }
+  .slides { display: grid; }
+  .slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: center; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+  .slide.on { opacity: 1; visibility: visible; }
+  .fvis { position: relative; height: clamp(280px, 30vw, 420px); border-radius: 12px; overflow: hidden; background: #11161c; border: 1px solid #26313c; }
+  .fvis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .fvis canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fvis.model { cursor: grab; }
+  .fvis .badge { position: absolute; left: 12px; top: 12px; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: #fff; color: var(--sw); }
+  .fvis .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa4b0; font-size: 14px; }
+  .ftext h3 { margin: 0 0 4px; font: 800 clamp(22px, 2.2vw, 32px)/1.1 "Schibsted Grotesk"; letter-spacing: -0.02em; }
+  .ftext .fsub { margin: 0 0 14px; color: #9aa4b0; font-size: 14px; }
+  .ftext p { margin: 0 0 18px; color: #c3cbd4; font-size: 16px; max-width: 46ch; }
+  .fgo { all: unset; cursor: pointer; font-size: 14.5px; font-weight: 700; color: #fff; border: 1.5px solid #fff; border-radius: 6px; padding: 7px 14px; }
+  .fgo:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 
   .board { display: grid; grid-template-columns: 0.95fr 1.2fr 1fr; gap: 0; padding: 0 40px; }
   .col { padding: 30px 28px 28px; border-right: 1px solid var(--line); }
   .col:first-child { padding-left: 0; }
   .col:last-child { border-right: 0; padding-right: 0; }
   .col h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; font: 800 26px/1.15 "Schibsted Grotesk"; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
-  .col h2 span { font: 800 26px "Schibsted Grotesk"; color: var(--accent); }
+  /* short lists stack in the first column; the long one (Engineering) fills the rest in two columns,
+     so no column ends early and leaves a blank stretch */
+  @media (min-width: 961px) {
+    .board { grid-template-columns: 1fr 2fr; grid-auto-flow: dense; align-items: start; }
+    .col.narrow { grid-column: 1; padding: 30px 28px 10px 0; }
+    .col.narrow + .col.narrow { padding-top: 22px; }
+    .col.wide { grid-column: 2; grid-row: 1 / span 2; padding: 30px 0 28px 28px; border-left: 1px solid var(--line); border-right: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; }
+    .col.wide h2 { grid-column: 1 / -1; }
+    .col.narrow { border-right: 0; }
+  }
   .row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 14px; width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; align-items: center; }
   .row:hover .t, .row.on .t { color: var(--accent); }
   .row .t { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.25; transition: color .15s; }
@@ -99,7 +130,7 @@
   .drawer.on { transform: none; }
   .close { all: unset; cursor: pointer; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 6px; border: 1.5px solid var(--ink); margin-left: 12px; }
   .close:hover { background: var(--ink); color: #fff; }
-  @media (prefers-reduced-motion: reduce) { .drawer, .scrim, .tile img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
 
   /* right: stage */
   .bar { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 22px 32px 14px; }
@@ -140,10 +171,20 @@
   @media (max-width: 960px) { .textview { position: static; padding: 0 0 20px; } .tvimg { position: relative; width: 100%; height: 260px; margin-bottom: 18px; } }
   .textview .env { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; font-weight: 700; max-width: 30ch; margin: 0 0 18px; letter-spacing: -0.01em; }
   .textview .problem { color: var(--soft); max-width: 62ch; margin: 0 0 24px; font-size: 17px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); }
-  .facts div { padding: 14px 28px 0 0; margin-right: 28px; }
-  .facts b { display: block; font: 500 22px var(--mono); }
-  .facts span { font-size: 13px; color: var(--soft); }
+
+  /* write-up-only items: a short photo banner, then the full write-up, no empty stage */
+  .drawer.compact { grid-template-rows: auto auto minmax(0,1fr); }
+  .drawer.compact .detail { max-height: none; padding-top: 20px; }
+  @media (min-width: 961px) {
+    .drawer.compact .textview { position: static; display: grid; grid-template-columns: minmax(0, 40%) 1fr; align-items: center; gap: 0 28px; padding: 0 28px 0 0; overflow: visible; }
+    .drawer.compact .tvimg { position: relative; width: auto; height: 100%; min-height: 210px; grid-row: 1 / span 9; }
+    .drawer.compact .tvimg img { position: absolute; inset: 0; }
+    .drawer.compact .textview > :not(.tvimg) { grid-column: 2; }
+    .drawer.compact .textview .env { font-size: clamp(20px, 1.8vw, 26px); margin: 20px 0 10px; }
+    .drawer.compact .textview .problem { font-size: 15px; margin: 0 0 10px; }
+    .drawer.compact .textview > :last-child { margin-bottom: 20px; }
+  }
+  @media (max-width: 960px) { .drawer.compact .view { min-height: 0; } }
 
   .detail { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding: 18px 32px 22px; max-height: 34vh; overflow-y: auto; }
   .detail h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
@@ -166,10 +207,12 @@
     .topbar { padding: 0 10px; }
     .links a { padding: 8px 9px; } .links .lbl { display: none; }
     .hero { grid-template-columns: 1fr; padding: 28px 18px; gap: 24px; }
-    .mosaic { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 230px 150px 150px; }
-    .tile.big { grid-column: span 2; }
-    .tile.model { grid-column: span 2; }
-    .tile.big .cap { font-size: 0; } .tile.big .cap b { font-size: 14px; } .tile.big .cap .go { font-size: 13px; }
+    .hero { min-height: 0; }
+    .portrait { position: relative; width: auto; margin: 0 -18px -28px; order: 2; }
+    .portrait img { height: auto; aspect-ratio: 1710 / 1134; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%); }
+    .featured { padding: 0 18px 36px; }
+    .slide { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .fvis { height: 230px; }
     .board { grid-template-columns: 1fr; padding: 0 18px; }
     .col, .col:first-child, .col:last-child { padding: 18px 0; border-right: 0; }
     .drawer { width: 100vw; }
@@ -180,7 +223,7 @@
     .drawer { overflow-y: auto; display: block; }
   }
   /* keep keyboard focus visible on controls that reset their styles */
-  .row:focus-visible, .tile:focus-visible, .go:focus-visible, .tabs button:focus-visible, .close:focus-visible, .legend3d button:focus-visible, .toggle button:focus-visible, .links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row:focus-visible, .ftabs button:focus-visible, .fgo:focus-visible, .tabs button:focus-visible, .close:focus-visible, .legend3d button:focus-visible, .toggle button:focus-visible, .links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -194,24 +237,49 @@
   </section>
   <header class="hero">
     <div>
-      <h1>Engineer who builds and <em>deploys software</em> in unusual places.</h1>
+      <h1>Engineer by training, <em>problem solver</em> by nature.</h1>
       <p id="pitch"></p>
-      <div class="chips" id="chips"></div>
+      <div class="degree">
+        <img src="../../assets/img/ccny-logo.webp" alt="The City College of New York" width="640" height="202">
+        <div><b>B.E. Mechanical Engineering</b><span>Concentration in Nuclear Engineering</span><span>Grove School of Engineering</span><span class="done">Completed Fall 2026</span></div>
+      </div>
       <div class="seek" id="seek"></div>
     </div>
-    <div class="mosaic">
-      <button class="tile big" data-id="nnl"><img src="../../assets/img/li-banner-sub.jpg" alt="USS Nautilus, the first nuclear-powered submarine, running on the surface through dark blue water"><span class="badge">Naval nuclear propulsion</span><span class="cap"><span><b>Naval Nuclear Laboratory · Reactor Protection Analysis Intern</b>Modeled a naval reactor plant's response to an operational transient; report published in a DOE library · Summer 2026</span><span class="go">Open</span></span></button>
-      <div class="tile model" id="hero3d"><span class="badge">3D model</span>
-        <div class="cap"><span><b>FSAE front wing</b></span><button class="go" data-id="fsae">Open</button></div>
-      </div>
-      <button class="tile" data-id="enaact"><img src="../../assets/img/shot-enaact.png" alt="NASA EnAACT Data Desk, campaign map"><span class="badge">Live software</span><span class="cap"><span><b>NASA Data Desk</b></span><span class="go">Open</span></span></button>
-      <button class="tile" data-id="athenian"><img src="../../assets/img/shot-ath.png" alt="Athenian Ice Cream analytics dashboard"><span class="badge">Live software</span><span class="cap"><span><b>Athenian platform</b></span><span class="go">Open</span></span></button>
-    </div>
+    <figure class="portrait"><img src="../../assets/img/my-waterfront-portrait.webp" alt="Soterios Homenides on the waterfront, with the Lower Manhattan skyline behind him" width="1710" height="1134"></figure>
   </header>
+  <section class="featured" aria-roledescription="carousel" aria-label="Featured work">
+    <div class="fhead">
+      <h2>Featured work</h2>
+      <div class="ftabs" role="tablist" aria-label="Choose a featured project">
+        <button role="tab" data-i="0">Naval reactors</button>
+        <button role="tab" data-i="1">Business platform</button>
+        <button role="tab" data-i="2">Front wing CAD</button>
+        <button role="tab" data-i="3">NASA Data Desk</button>
+      </div>
+    </div>
+    <div class="slides">
+      <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="fvis"><img src="../../assets/img/li-banner-sub.jpg" alt="USS Nautilus, the first nuclear-powered submarine, running on the surface through dark blue water" style="object-position:center 45%"><span class="badge">Naval nuclear propulsion</span></div>
+        <div class="ftext"><h3>Naval Nuclear Laboratory</h3><p class="fsub">Reactor Protection Analysis Intern · Summer 2026</p><p>Modeled a naval reactor plant's response to an operational transient. The technical report, written to Naval Nuclear Propulsion Program standards, was published in a DOE document library.</p><button class="fgo" data-id="nnl">Read the write-up</button></div>
+      </article>
+      <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="fvis"><img src="../../assets/img/shot-ath.png" alt="Athenian Ice Cream business data platform dashboard"><span class="badge">Live demo</span></div>
+        <div class="ftext"><h3>Athenian business data platform</h3><p class="fsub">Athenian Ice Cream Co. · family wholesale business</p><p>Asked to "get the records digital," I built and self-hosted a bookkeeping and analytics platform that replaced paper invoice books. It saves hours on administrative tasks and generates business insights.</p><button class="fgo" data-id="athenian">Open the live demo</button></div>
+      </article>
+      <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="fvis model" id="hero3d"><span class="badge">3D model · drag to rotate</span></div>
+        <div class="ftext"><h3>Formula SAE front wing</h3><p class="fsub">ME 473 Senior Design, City College Formula Racing · 2026</p><p>Team lead on a three-element front wing, taken from 2D airfoil screening through full 3D CFD in ANSYS Fluent. I led the carbon-fiber build.</p><button class="fgo" data-id="fsae">Explore the CAD model</button></div>
+      </article>
+      <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="fvis"><img src="../../assets/img/shot-enaact.png" alt="NASA EnAACT Data Desk, campaign map"><span class="badge">Live demo</span></div>
+        <div class="ftext"><h3>NASA EnAACT Data Desk</h3><p class="fsub">Undergraduate Researcher &amp; Field Campaign Lead · 2026</p><p>Asked for a spreadsheet, I shipped a live operations dashboard for a NASA-funded air-quality campaign: 19 routes and about 10 collectors. It was shown at NASA's quarterly grant-program meeting.</p><button class="fgo" data-id="enaact">Open the live demo</button></div>
+      </article>
+    </div>
+  </section>
   <main class="board" id="board"></main>
   <footer class="bottom">
     <span>Select any item to open its live demo, 3D model or details.</span>
-    <span class="credits">New York photos are my own: the Hudson and the Intrepid at sunset, and the Central Park Reservoir.</span>
+    <span class="credits">New York photos are my own: the Concorde at the Intrepid Museum, me on the Lower Manhattan waterfront, and the Central Park Reservoir.</span>
   </footer>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -221,7 +289,7 @@
   <section class="detail" id="detail"></section>
 </aside>
 
-<script src="../../data/content.js"></script>
+<script src="../../data/content.js?v=2026-12-13k"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -235,8 +303,7 @@ const esc = s => String(s ?? "");
 $("#brand").textContent = P.name;
 $("#intro-sub").textContent = "Mechanical engineer, nuclear concentration · Naval Nuclear Laboratory · NASA field campaign · New York City";
 $("#pitch").textContent = P.pitch;
-$("#clear").innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${P.clearance}<small>U.S. Department of Energy · held during Naval Nuclear Laboratory internship</small></span>`;
-$("#chips").innerHTML = ["B.E. Mechanical Eng. (nuclear), CCNY · " + P.education.when.replace("Expected ", ""), P.location].map(c => `<span>${c}</span>`).join("");
+$("#clear").innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${P.clearance}<small>Valid through August 2028</small></span>`;
 $("#links").innerHTML = `<a class="mail" href="mailto:${P.links.email}" aria-label="Email ${P.links.email}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span class="lbl">${P.links.email}</span></a><a href="${P.links.linkedin}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="lbl">LinkedIn</span></a><a href="${P.links.github}" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lbl">GitHub</span></a>`;
 
 /* ---------- name: big over the skyline, slides and shrinks into the top-left ---------- */
@@ -282,15 +349,15 @@ function entryFor(id) {
   return { kind: "project", id, t: p.name, r: (p.context.split("·")[0].trim()) + (p.when ? ` · ${p.when}` : ""), d: p };
 }
 const thumbs = { enaact: "assets/img/shot-enaact.png", athenian: "assets/img/shot-ath.png", fsae: "assets/img/wing-b1_3d_m-loft-single-element-wake-velocity.jpg", cpu: "assets/img/cpu-thermal-camera.jpg" };
-const liveTag = { enaact: "Live demo", athenian: "Live demo", fsae: "3D model", cpu: "3D model", openmc: "Interactive" };
+const liveTag = { enaact: "Live demo", athenian: "Live demo", fsae: "3D model", openmc: "Interactive" };
 $("#board").innerHTML = P.sections.map(sec => `
-  <section class="col">
-    <h2>${sec.name}<span>${sec.items.length}</span></h2>
+  <section class="col ${sec.items.length > 4 ? "wide" : "narrow"}">
+    <h2>${sec.name}</h2>
     ${sec.items.map(it => {
       const e = entryFor(it.ref);
       const t = it.title || e.t, r = it.sub || e.r;
       const tag = it.view === "Team site" ? "Live site" : liveTag[it.ref];
-      const th = it.view === "Team site" ? "assets/img/shot-wing-site.png" : sec.name === "Software Development" ? thumbs[it.ref] : (P.covers[it.ref] || {}).src;
+      const th = it.view === "Team site" ? "assets/img/shot-wing-site.png" : sec.name === "Tools I Built" ? thumbs[it.ref] : (P.covers[it.ref] || {}).src;
       return `<button class="row" data-id="${it.ref}" data-view="${it.view || ""}">
         <span><span class="t">${t}${tag ? `<span class="live">${tag}</span>` : ""}</span><span class="r">${r}</span><span class="g">${it.glance}</span></span>
         ${th ? `<img src="${asset(th)}" alt="" loading="lazy"${th.includes("wing-site") ? ' style="object-position:62% 50%"' : th.includes("shot-") ? ' style="object-position:top left"' : ""}>` : ""}
@@ -298,7 +365,44 @@ $("#board").innerHTML = P.sections.map(sec => `
     }).join("")}
   </section>`).join("");
 let lastRow = null;
-document.querySelector(".mosaic").addEventListener("click", ev => { const b = ev.target.closest("[data-id]"); if (b) { lastRow = b; select(b.dataset.id, b.dataset.view); } });
+/* ---------- featured work: rotates every 7 s; stops for good once someone picks a tab or drags the model ---------- */
+(() => {
+  const sec = $(".featured"), tabs = [...sec.querySelectorAll(".ftabs button")], slides = [...sec.querySelectorAll(".slide")];
+  const DUR = 7000, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, stopped = calm, held = false;
+  sec.style.setProperty("--fdur", DUR + "ms");
+  const go = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { const on = k === i; s.classList.toggle("on", on); s.inert = !on; s.setAttribute("aria-hidden", String(!on)); });
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    // restart the progress bar
+    const t = tabs[i]; t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+    schedule();
+  };
+  const schedule = () => { clearTimeout(timer); const run = !stopped && !held; sec.classList.toggle("playing", run); if (run) timer = setTimeout(() => go(i + 1), DUR); };
+  const stop = () => { stopped = true; schedule(); };
+  tabs.forEach((t, k) => t.addEventListener("click", () => { stop(); go(k); }));
+  sec.querySelector(".ftabs").addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); stop(); go(i + d); tabs[i].focus(); } });
+  sec.addEventListener("mouseenter", () => { held = true; schedule(); });
+  sec.addEventListener("mouseleave", () => { held = false; schedule(); });
+  sec.addEventListener("focusin", () => { held = true; schedule(); });
+  sec.addEventListener("focusout", e => { if (!sec.contains(e.relatedTarget)) { held = false; schedule(); } });
+  $("#hero3d").addEventListener("pointerdown", stop);
+  sec.addEventListener("click", ev => { const b = ev.target.closest(".fgo"); if (b) { lastRow = b; stop(); select(b.dataset.id); } });
+  go(0);
+})();
+/* every board row gets the height of the tallest one, so the dividers line up across columns (desktop only) */
+(() => {
+  const rows = [...document.querySelectorAll("#board .row")], wide = matchMedia("(min-width: 961px)");
+  const even = () => {
+    rows.forEach(r => r.style.minHeight = "");
+    if (!wide.matches) return;
+    const h = Math.max(...rows.map(r => r.getBoundingClientRect().height));
+    rows.forEach(r => r.style.minHeight = Math.ceil(h) + "px");
+  };
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(even, 80); });
+  document.fonts.ready.then(even); even();
+})();
 $("#board").addEventListener("click", ev => { const b = ev.target.closest(".row"); if (b) { lastRow = b; select(b.dataset.id, b.dataset.view); } });
 $("#close").onclick = closeDrawer; $("#scrim").onclick = closeDrawer;
 addEventListener("keydown", ev => { if (ev.key === "Escape" && $("#drawer").classList.contains("on")) closeDrawer(); });
@@ -329,7 +433,6 @@ const exhibits = {
     { label: "Team site", type: "iframe", url: "https://ccfr-front-wing.fly.dev", hint: "The team's walkthrough site, which I built." },
   ],
   cpu: [
-    { label: "3D model", type: "heatsink", hint: "Drag to rotate. An illustrative model of the circular cooler, not the ANSYS result." },
     { label: "Test rig & results", type: "gallery", items: () => P.projects.find(p => p.id === "cpu").media },
   ],
   openmc: [
@@ -367,7 +470,7 @@ function show(e, ex, i) {
   $("#tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
   if (cleanup) { cleanup(); cleanup = null; }
   const v = $("#view"), x = ex[i];
-  v.className = "view"; v.innerHTML = "";
+  v.className = "view"; v.innerHTML = ""; $("#drawer").classList.remove("compact");
   if (x.type === "iframe") {
     v.innerHTML = `<div class="loading">Loading the live app…</div><iframe src="${x.url}" title="${e.t} live demo" loading="lazy"></iframe><a class="open" href="${x.url}" target="_blank" rel="noopener">Open full screen ↗</a>${x.hint ? `<span class="hint">${x.hint}</span>` : ""}`;
   } else if (x.type === "shot") {
@@ -377,12 +480,10 @@ function show(e, ex, i) {
     v.innerHTML = `<div class="gallery">${items.map(m => `<figure><img src="${asset(m.src)}" alt="${esc(m.alt || m.caption)}" loading="lazy"><figcaption>${m.caption}</figcaption></figure>`).join("")}</div>`;
   } else if (x.type === "wing") {
     cleanup = wingViewer(v, x.hint);
-  } else if (x.type === "heatsink") {
-    cleanup = heatsinkViewer(v, x.hint);
   } else if (x.type === "fuel") {
     v.classList.add("light"); fuelGraphic(v, x.hint);
   } else {
-    v.classList.add("light"); textView(v, e);
+    v.classList.add("light"); $("#drawer").classList.add("compact"); textView(v, e);
   }
 }
 
@@ -390,17 +491,12 @@ const cover = id => { const c = P.covers[id]; return c ? `<figure class="tvimg">
 function textView(v, e) {
   const d = e.d;
   if (e.kind === "course") {
-    v.innerHTML = `<div class="textview">${cover("coursework")}<p class="env">${P.education.degree}</p>${P.education.courses.map(c => `<p class="problem"><b style="color:var(--ink)">${c.name} (${c.when}).</b> ${c.text}</p>`).join("")}</div>`;
+    v.innerHTML = `<div class="textview">${cover("coursework")}<p class="env">${P.education.degree}</p>${P.education.courses.map(c => `<p class="problem"><b style="color:var(--ink)">${c.name}${c.when ? ` (${c.when})` : ""}.</b> ${c.text}</p>`).join("")}</div>`;
     return;
   }
-  const facts = {
-    stantec: [["20,000+", "records cleaned and analyzed"], ["700+", "traffic count sites"], ["3,000+", "road miles"], ["30 mi", "highway segment balanced"]],
-    nnl: [["4", "levels of management reviews"], ["DOE L", "security clearance"], ["NNPP", "documentation standard"]],
-    icorps: [["20+", "customer discovery interviews"]],
-  }[e.id] || [];
+  // The problem/summary is already in the detail below, so the banner carries only the setting.
   const env = d.environment || d.context;
-  const prob = d.problem || d.summary;
-  v.innerHTML = `<div class="textview">${cover(e.id)}<p class="env">${env}.</p><p class="problem">${prob}</p>${facts.length ? `<div class="facts">${facts.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>` : ""}</div>`;
+  v.innerHTML = `<div class="textview">${cover(e.id)}<p class="env">${env}.</p></div>`;
 }
 
 function renderDetail(e) {
@@ -514,44 +610,6 @@ function heroWing(v) {
     const grid = new THREE.GridHelper(4, 40, 0x2a333d, 0x1d242c); grid.position.y = new THREE.Box3().setFromObject(root).min.y - 0.02; S.scene.add(grid);
     frame(S.camera, S.controls, root, [0.9, 0.5, 1.1]);
   }, undefined, () => { const l = v.querySelector(".loading"); if (l) l.textContent = "The 3D model couldn't load."; });
-}
-
-function heatsinkViewer(v, hint) {
-  const S = makeScene(v, 0x11161c);
-  v.insertAdjacentHTML("beforeend", `<span class="hint">${hint}</span><div class="toggle"><button aria-pressed="true" data-m="heat">Temperature</button><button aria-pressed="false" data-m="metal">Aluminum</button></div><div class="scale"></div><div class="scale-l"><span>hot</span><span>cool</span></div>`);
-  // Circular stock cooler: solid core, radial fins, four mounting arms (dimensions illustrative).
-  const root = new THREE.Group();
-  const heat = t => new THREE.Color().setHSL(0.66 * t, 0.85, 0.52); // t: 0 hot (red) → 1 cool (blue)
-  const meshes = [];
-  const add = (geo, t, pos, rotY = 0) => {
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: heat(t), roughness: 0.5, metalness: 0.1 }));
-    m.position.copy(pos); m.rotation.y = rotY; m.userData.t = t; root.add(m); meshes.push(m);
-  };
-  add(new THREE.CylinderGeometry(0.22, 0.22, 0.42, 48), 0.02, new THREE.Vector3(0, 0, 0));
-  const N = 72;
-  for (let i = 0; i < N; i++) {
-    const a = i / N * Math.PI * 2, segs = 4;
-    for (let s = 0; s < segs; s++) {
-      const r0 = 0.22 + s * 0.11, t = 0.15 + s * 0.24;
-      add(new THREE.BoxGeometry(0.11, 0.42, 0.012), t, new THREE.Vector3(Math.cos(a) * (r0 + 0.055), 0, Math.sin(a) * (r0 + 0.055)), -a);
-    }
-  }
-  for (let k = 0; k < 4; k++) {
-    const a = Math.PI / 4 + k * Math.PI / 2;
-    add(new THREE.BoxGeometry(0.8, 0.05, 0.06), 0.6, new THREE.Vector3(Math.cos(a) * 0.55, -0.185, Math.sin(a) * 0.55), -a);
-    add(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 20), 0.95, new THREE.Vector3(Math.cos(a) * 0.95, -0.185, Math.sin(a) * 0.95));
-  }
-  S.scene.add(root);
-  frame(S.camera, S.controls, root, [1, 0.9, 1.2]);
-  const tog = v.querySelector(".toggle");
-  tog.onclick = ev => {
-    const b = ev.target.closest("button"); if (!b) return;
-    tog.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    const metal = b.dataset.m === "metal";
-    meshes.forEach(m => { m.material.color = metal ? new THREE.Color(0xb8bec6) : heat(m.userData.t); m.material.metalness = metal ? 0.7 : 0.1; m.material.roughness = metal ? 0.35 : 0.5; });
-    v.querySelector(".scale").style.display = v.querySelector(".scale-l").style.display = metal ? "none" : "";
-  };
-  return S.dispose;
 }
 
 function fuelGraphic(v, hint) {
