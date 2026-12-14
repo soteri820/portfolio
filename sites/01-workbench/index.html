@@ -40,7 +40,7 @@
   .links a.mail { border: 1.5px solid #fff; }
   .links a.mail:hover { background: #fff; color: var(--ink); }
   .links svg { width: 17px; height: 17px; flex-shrink: 0; }
-  .brand { position: fixed; z-index: 41; top: 0; left: 0; margin: 0; color: #fff; font: 800 18px/1 "Schibsted Grotesk"; letter-spacing: -0.035em; text-decoration: none; transform-origin: 0 0; white-space: nowrap; }
+  .brand { position: fixed; z-index: 41; top: 0; left: 0; margin: 0; color: #fff; font: 800 18px/1 "Schibsted Grotesk"; letter-spacing: -0.035em; text-decoration: none; transform-origin: 0 0; white-space: nowrap; will-change: transform; }
   .intro { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 40px 44px; color: #fff; background: linear-gradient(180deg, rgba(15,23,32,.55) 0%, rgba(15,23,32,.2) 40%, rgba(15,23,32,.85) 100%), url("../../assets/img/intrepid-concorde.webp") center 55% / cover no-repeat, var(--ink); }
   .intro p { margin: 0; font-size: clamp(17px, 1.6vw, 22px); font-weight: 500; color: #e7ebef; max-width: 60ch; }
   .intro .cue { margin-top: 18px; font-size: 13px; color: #d5dbe1; display: inline-flex; gap: 8px; align-items: center; }
@@ -244,22 +244,22 @@
         <div><b>B.E. Mechanical Engineering</b><span>Concentration in Nuclear Engineering</span><span>Grove School of Engineering</span><span class="done">Completed Fall 2026</span></div>
       </div>
     </div>
-    <figure class="portrait"><img src="../../assets/img/my-waterfront-portrait.webp" alt="Soterios Homenides on the waterfront, with the Lower Manhattan skyline behind him" width="1710" height="1134"></figure>
+    <figure class="portrait"><img src="../../assets/img/my-desk.webp" alt="My desk: an ultrawide monitor of heat-transfer notes beside a second screen, under a vintage New York subway map, a 2001: A Space Odyssey poster and an LED subway map board" width="1710" height="1134"></figure>
   </header>
   <section class="featured" aria-roledescription="carousel" aria-label="Featured work">
     <div class="fhead">
       <h2>Featured work</h2>
       <div class="ftabs" role="tablist" aria-label="Choose a featured project">
-        <button role="tab" data-i="0">Naval reactors</button>
+        <button role="tab" data-i="0">Naval Reactors</button>
         <button role="tab" data-i="1">Business platform</button>
-        <button role="tab" data-i="2">Front wing CAD</button>
+        <button role="tab" data-i="2">Senior Design FSAE</button>
         <button role="tab" data-i="3">NASA Data Desk</button>
       </div>
     </div>
     <div class="slides">
       <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="1 of 4">
         <div class="fvis"><img src="../../assets/img/li-banner-sub.jpg" alt="USS Nautilus, the first nuclear-powered submarine, running on the surface through dark blue water" style="object-position:center 45%"><span class="badge">Naval nuclear propulsion</span></div>
-        <div class="ftext"><h3>Naval Nuclear Laboratory</h3><p class="fsub">Reactor Protection Analysis Intern · Summer 2026</p><p>Modeled a naval reactor plant's response to an operational transient. The technical report, written to Naval Nuclear Propulsion Program standards, was published in a DOE document library.</p><button class="fgo" data-id="nnl">Read the write-up</button></div>
+        <div class="ftext"><h3>Naval Nuclear Laboratory</h3><p class="fsub">Reactor Protection Analysis Intern · Summer&nbsp;2026</p><p>Modeled a naval reactor plant's response to an operational transient. The technical report, written to Naval Nuclear Propulsion Program standards, was published in a DOE document library.</p><button class="fgo" data-id="nnl">Read the write-up</button></div>
       </article>
       <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="2 of 4">
         <div class="fvis"><img src="../../assets/img/shot-ath.png" alt="Athenian Ice Cream business data platform dashboard"><span class="badge">Live demo</span></div>
@@ -278,7 +278,7 @@
   <main class="board" id="board"></main>
   <footer class="bottom">
     <span>Select any item to open its live demo, 3D model or details.</span>
-    <span class="credits">New York photos are my own: the Concorde at the Intrepid Museum, me on the Lower Manhattan waterfront, and the Central Park Reservoir.</span>
+    <span class="credits">New York photos are my own: the Concorde at the Intrepid Museum, my desk, and the Central Park Reservoir.</span>
   </footer>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -297,6 +297,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const P = window.PORTFOLIO, $ = s => document.querySelector(s);
 const asset = p => "../../" + p;
 const esc = s => String(s ?? "");
+const nb = s => String(s ?? "").replace(/ /g, "\u00a0"); // dates stay on one line
 
 /* ---------- identity ---------- */
 $("#brand").textContent = P.name;
@@ -332,7 +333,8 @@ $("#links").innerHTML = `<a class="mail" href="mailto:${P.links.email}" aria-lab
   }
   let raf = 0;
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-  addEventListener("resize", measure);
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; measure(); } });
   document.fonts.ready.then(measure); measure();
   brand.addEventListener("click", ev => { ev.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 })();
@@ -343,9 +345,9 @@ const byId = id => P.jobs.find(j => j.id === id) || P.projects.find(p => p.id ==
 function entryFor(id) {
   if (id === "coursework") return { kind: "course", id, t: "Nuclear engineering coursework", r: "CCNY · 2025–26", d: null };
   const j = P.jobs.find(x => x.id === id);
-  if (j) return { kind: "job", id, t: j.orgShort || j.org, r: `${j.role} · ${j.when}`, d: j };
+  if (j) return { kind: "job", id, t: j.orgShort || j.org, r: `${j.role} · ${nb(j.when)}`, d: j };
   const p = P.projects.find(x => x.id === id);
-  return { kind: "project", id, t: p.name, r: (p.context.split("·")[0].trim()) + (p.when ? ` · ${p.when}` : ""), d: p };
+  return { kind: "project", id, t: p.name, r: (p.context.split("·")[0].trim()) + (p.when ? ` · ${nb(p.when)}` : ""), d: p };
 }
 const thumbs = { enaact: "assets/img/shot-enaact.png", athenian: "assets/img/shot-ath.png", fsae: "assets/img/wing-b1_3d_m-loft-single-element-wake-velocity.jpg", cpu: "assets/img/cpu-thermal-camera.jpg" };
 const liveTag = { enaact: "Live demo", athenian: "Live demo", fsae: "3D model", openmc: "Interactive" };
@@ -399,7 +401,7 @@ let lastRow = null;
     const h = Math.max(...rows.map(r => r.getBoundingClientRect().height));
     rows.forEach(r => r.style.minHeight = Math.ceil(h) + "px");
   };
-  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(even, 80); });
+  let t, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(even, 80); });
   document.fonts.ready.then(even); even();
 })();
 $("#board").addEventListener("click", ev => { const b = ev.target.closest(".row"); if (b) { lastRow = b; select(b.dataset.id, b.dataset.view); } });
@@ -450,10 +452,10 @@ function select(id, view) {
   const d = e.d;
   if (e.kind === "job") {
     $("#title").textContent = d.org;
-    $("#sub").textContent = `${d.role} · ${d.when} · ${d.where}`;
+    $("#sub").textContent = `${d.role} · ${nb(d.when)} · ${d.where}`;
   } else if (e.kind === "project") {
     $("#title").textContent = d.name;
-    $("#sub").textContent = d.context + (d.when ? ` · ${d.when}` : "");
+    $("#sub").textContent = d.context + (d.when ? ` · ${nb(d.when)}` : "");
   } else {
     $("#title").textContent = "Nuclear engineering coursework";
     $("#sub").textContent = P.education.school;
@@ -490,7 +492,7 @@ const cover = id => { const c = P.covers[id]; return c ? `<figure class="tvimg">
 function textView(v, e) {
   const d = e.d;
   if (e.kind === "course") {
-    v.innerHTML = `<div class="textview">${cover("coursework")}<p class="env">${P.education.degree}</p>${P.education.courses.map(c => `<p class="problem"><b style="color:var(--ink)">${c.name}${c.when ? ` (${c.when})` : ""}.</b> ${c.text}</p>`).join("")}</div>`;
+    v.innerHTML = `<div class="textview">${cover("coursework")}<p class="env">${P.education.degree}</p>${P.education.courses.map(c => `<p class="problem"><b style="color:var(--ink)">${c.name}${c.when ? ` (${nb(c.when)})` : ""}.</b> ${c.text}</p>`).join("")}</div>`;
     return;
   }
   // The problem/summary is already in the detail below, so the banner carries only the setting.
@@ -525,7 +527,7 @@ function renderDetail(e) {
 /* ---------- three.js helpers ---------- */
 function makeScene(v, bg) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer: coarse)").matches ? 1.5 : 2));
   v.appendChild(renderer.domElement);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(bg);
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
@@ -539,7 +541,8 @@ function makeScene(v, bg) {
   const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; }); io.observe(v);
   const resize = () => { const w = v.clientWidth, h = v.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   const ro = new ResizeObserver(resize); ro.observe(v); resize();
-  const loop = () => { if (!alive) return; if (visible && !document.hidden) { controls.update(); renderer.render(scene, camera); } raf = requestAnimationFrame(loop); };
+  const slide = v.closest(".slide");
+  const loop = () => { if (!alive) return; if (visible && !document.hidden && (!slide || slide.classList.contains("on"))) { controls.update(); renderer.render(scene, camera); } raf = requestAnimationFrame(loop); };
   loop();
   return { scene, camera, controls, renderer, dispose: () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); renderer.dispose(); } };
 }
