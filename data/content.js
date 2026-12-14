@@ -8,9 +8,9 @@
 window.PORTFOLIO = {
   name: "Soterios Homenides",
   short: "Soterios",
-  pitch: "I've modeled a naval reactor transient at the Naval Nuclear Laboratory, led a NASA-funded air-quality field campaign in New York, cleaned traffic data for a Texas toll authority, and led my team's Formula SAE front wing.\nI solve real-world problems for the people who struggle with them.",
+  pitch: "I've modeled a naval reactor transient at the Naval Nuclear Laboratory, led a NASA-funded air-quality field campaign in New York, cleaned traffic data for a Texas toll authority, and helped design a Formula SAE front wing.\nI solve real-world problems for the people who struggle with them.",
   plain: "Mechanical engineer (nuclear concentration) with a record of taking on very different real-world problems, from reactor safety analysis to field operations and small-business systems.",
-  seeking: "Forward-deployed and deployment strategy roles where the problems are varied, hands-on and out in the field.",
+  seeking: "Looking to join dynamic environments and unconventional roles.",
   location: "New York City",
   clearance: "Active Security Clearance",
   links: {
@@ -61,7 +61,7 @@ window.PORTFOLIO = {
       { ref: "stantec", glance: "Cleaned and analyzed 20,000+ traffic records for a Texas toll authority's model." }
     ] },
     { name: "Engineering", items: [
-      { ref: "fsae", glance: "Team lead on a three-element, CFD-designed front wing; led the carbon-fiber build." },
+      { ref: "fsae", glance: "Three-element front wing designed with 2D and 3D CFD in ANSYS Fluent." },
       { ref: "enaact", glance: "Leads street-level air quality collection used as ground truth for NASA's TEMPO satellite." },
       { ref: "cpu", glance: "Test rig plus ANSYS models comparing two CPU coolers." },
       { ref: "openmc", glance: "OpenMC neutronics models of PWR pin-cell and TRISO fuel." },
@@ -193,7 +193,7 @@ window.PORTFOLIO = {
     {
       id: "fsae",
       name: "Formula SAE front wing",
-      context: "ME473 Senior Design, City College Formula Racing · Team Lead & Outreach Coordinator",
+      context: "ME473 Senior Design, City College Formula Racing · Outreach Coordinator",
       when: "2026",
       summary: "A six-person team designed a three-element front wing from 2D airfoil screening through full 3D CFD in ANSYS Fluent, sized to hit a downforce target while minimizing drag and carrying its own pressure loads.",
       detail: [
@@ -201,7 +201,7 @@ window.PORTFOLIO = {
         "An M-shaped center splits the wake into two arches that steer air around the front tires; endplates keep tip vortices off the wheels",
         "Cleaned SolidWorks geometry in CAD and in ANSYS to remove singularities and keep mesh quality",
         "CFD pressure results fed the structural FEA",
-        "I led manufacturing, including the carbon-fiber layup, and secured materials through suppliers, sponsors and university contacts"
+        "Secured materials through suppliers, sponsors and university contacts"
       ],
       specs: [["Span", "1372 mm"], ["Elements", "3"], ["Downforce (CFD)", "215 N"], ["Peak stress (FEA)", "30 MPa"], ["Max deflection", "7 mm"]],
       extra: "I also built the team's site: a scroll-driven 3D walkthrough of the design and the CFD behind each change.",
@@ -215,7 +215,7 @@ window.PORTFOLIO = {
         { src: "assets/img/wing-b1_3d_m-loft-single-element-wake-velocity.jpg", alt: "CFD velocity iso-surface showing the wake splitting into two arches", caption: "CFD: the M-loft splits the wake into two arches around the tires." },
         { src: "assets/img/wing-b8_3d_endplate-tip-vortex-velocity.jpg", alt: "CFD velocity field around a tip vortex leaving the endplate", caption: "CFD: the tip vortex curling off an endplate." }
       ],
-      tags: ["ANSYS Fluent", "CFD", "SolidWorks", "Carbon fiber", "Supplier relations", "Three.js"]
+      tags: ["ANSYS Fluent", "CFD", "SolidWorks", "Supplier relations", "Three.js"]
     },
     {
       id: "openmc",
@@ -265,10 +265,10 @@ window.PORTFOLIO = {
       name: "Assistive tooth-brushing device",
       context: "BMES Biodesign Challenge",
       when: "",
-      summary: "Led a weekend design sprint for a gear-driven tooth-brushing aid for people with Parkinson's, prototyped with 3D-printed and laser-cut parts, coordinating a team who hadn't worked together before.",
+      summary: "A weekend design sprint on a gear-driven tooth-brushing aid for people with Parkinson's, prototyped with 3D-printed and laser-cut parts by a team who hadn't worked together before.",
       extra: "",
       link: null,
-      tags: ["Rapid prototyping", "Team lead"]
+      tags: ["Rapid prototyping", "3D printing", "Laser cutting"]
     }
   ],
 
