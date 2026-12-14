@@ -63,8 +63,7 @@
   .degree span { display: block; font-size: 14px; color: var(--soft); }
   .degree .done { margin-top: 2px; font-weight: 700; color: var(--ink); }
   @media (max-width: 600px) { .degree { flex-direction: column; align-items: flex-start; gap: 10px; } .degree img { height: 44px; } .degree div { padding-left: 0; border-left: 0; } }
-  .seek { font-size: 14px; color: #c3cbd4; max-width: 56ch; }
-  .seek b { color: #fff; }
+  .hero .open { margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--accent); color: #fff; font-size: clamp(17px, 1.4vw, 20px); font-weight: 700; line-height: 1.35; max-width: 40ch; }
 
   /* the whole waterfront photo fills the right of the section and fades into the dark behind the tagline */
   .portrait { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; margin: 0; }
@@ -238,12 +237,12 @@
   <header class="hero">
     <div>
       <h1>Engineer by training, <em>problem solver</em> by nature.</h1>
+      <p class="open" id="seek"></p>
       <p id="pitch"></p>
       <div class="degree">
         <img src="../../assets/img/ccny-logo.webp" alt="The City College of New York" width="640" height="202">
         <div><b>B.E. Mechanical Engineering</b><span>Concentration in Nuclear Engineering</span><span>Grove School of Engineering</span><span class="done">Completed Fall 2026</span></div>
       </div>
-      <div class="seek" id="seek"></div>
     </div>
     <figure class="portrait"><img src="../../assets/img/my-waterfront-portrait.webp" alt="Soterios Homenides on the waterfront, with the Lower Manhattan skyline behind him" width="1710" height="1134"></figure>
   </header>
@@ -268,7 +267,7 @@
       </article>
       <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="3 of 4">
         <div class="fvis model" id="hero3d"><span class="badge">3D model · drag to rotate</span></div>
-        <div class="ftext"><h3>Formula SAE front wing</h3><p class="fsub">ME 473 Senior Design, City College Formula Racing · 2026</p><p>Team lead on a three-element front wing, taken from 2D airfoil screening through full 3D CFD in ANSYS Fluent. I led the carbon-fiber build.</p><button class="fgo" data-id="fsae">Explore the CAD model</button></div>
+        <div class="ftext"><h3>Formula SAE front wing</h3><p class="fsub">ME 473 Senior Design, City College Formula Racing · 2026</p><p>A six-person senior design team took this three-element front wing from 2D airfoil screening through full 3D CFD in ANSYS Fluent, then checked it with structural FEA.</p><button class="fgo" data-id="fsae">Explore the CAD model</button></div>
       </article>
       <article class="slide" role="tabpanel" aria-roledescription="slide" aria-label="4 of 4">
         <div class="fvis"><img src="../../assets/img/shot-enaact.png" alt="NASA EnAACT Data Desk, campaign map"><span class="badge">Live demo</span></div>
@@ -289,7 +288,7 @@
   <section class="detail" id="detail"></section>
 </aside>
 
-<script src="../../data/content.js?v=2026-12-13k"></script>
+<script src="../../data/content.js?v=2026-12-13o"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -337,7 +336,7 @@ $("#links").innerHTML = `<a class="mail" href="mailto:${P.links.email}" aria-lab
   document.fonts.ready.then(measure); measure();
   brand.addEventListener("click", ev => { ev.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 })();
-$("#seek").innerHTML = `<b>Looking for:</b> ${P.seeking}`;
+$("#seek").textContent = P.seeking;
 
 /* ---------- entries ---------- */
 const byId = id => P.jobs.find(j => j.id === id) || P.projects.find(p => p.id === id);
